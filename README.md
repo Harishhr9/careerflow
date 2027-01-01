@@ -41,3 +41,15 @@ node --test tests/*.test.cjs
 ```
 
 Public GitHub setup and challenge submission are not performed by this prototype. Review the source and commit history first. Only if you decide to publish, create a new public repository using your own signed-in GitHub account, add its verified URL as a remote, and push the branch. Validate the runnable release in your own browser and create an actual public release URL. Document your own Codex steps accurately; do not pass this assistant's work off as your individually completed challenge evidence.
+
+### Browser regression checks
+
+Use a test environment where Node can resolve Playwright. Set CHROMIUM_PATH to your local Chrome or Chromium executable if needed. From the repository root run
+
+```sh
+node tests/browser-smoke.cjs
+node scripts/build-release.cjs
+node tests/browser-smoke.cjs --release
+```
+
+Each run uses an isolated browser context with fictional records. It writes ignored desktop and mobile screenshots locally. The release check opens the generated HTML directly from disk.

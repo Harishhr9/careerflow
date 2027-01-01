@@ -9,7 +9,7 @@
 - [x] Reset and delete require confirmation.
 - [x] No application runtime dependencies or external asset/network calls in the source markup.
 - [x] Unit and entrypoint contract checks run successfully.
-- [ ] Actual browser interaction: attempted but unavailable in this execution environment; see evidence.
+- [x] Automated Chrome interaction on Windows, including form errors, reload and backup restore. See EVIDENCE.md.
 - [ ] Test keyboard navigation, form errors, import/export and browser persistence in owner’s real browser.
 - [ ] Inspect working layout on mobile and desktop; browser-specific storage is not guaranteed.
 - [ ] Owner’s individual Codex validation and contest evidence, GitHub publication, hosted/release URL and final submission.

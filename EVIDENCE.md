@@ -1,3 +1,22 @@
+# CareerFlow local evidence pack
+
+## Windows session on 1 January 2027
+
+Codex (GPT-6 per session instructions). Exact model variant and reasoning effort unavailable. Recorded local clock observations include 14:52:50 +05:30 during baseline testing and 14:54:36 +05:30 after the paired browser runs. These are checkpoints, not a session duration. The assistant performed these checks. Owner feedback is pending.
+
+| Stage | Work and evidence |
+|---|---|
+| Understand | Cloned the local bundle at 640e7f8 with seven commits. Read AGENTS.md, README.md and the inherited evidence below. Employment and consulting evidence must stay distinct. |
+| Plan | Establish the baseline, fix reproducible failures, verify the offline release, then use owner feedback to choose a feature. |
+| Build | 6346f36 normalizes CRLF before embedding scripts and anchors the hidden Actions heading to its scroll container. |
+| Test | Windows Node v24.24.0 initially passed 20/21. The standalone file retained script references. Playwright initially failed to resolve. Used the local runtime via NODE_PATH and Chrome via CHROMIUM_PATH. Chrome reached the mobile assertion and failed. After fixes 21/21 passed. See test-results.txt and browser-results.txt (source first, standalone second). |
+| Review | Playwright 1.62.1 with headless Chrome 159.0.8154.113 tested 1440×1000 and 390×844. Measured document width falling from 742 to 390 CSS pixels at phone width. Mobile screenshot inspection still showed horizontal scrolling within the table. No physical phone or assistive technology tested. |
+| Document | Updated README.md and REVIEW.md. Results files now describe local runs. Original logs remain in 640e7f8. |
+| Ship | Built dist/CareerFlow.html locally and tested it from disk. No push, publication or submission. |
+| Automate | Extended tests/browser-smoke.cjs with --release and an export/reset/import round trip. Existing GitHub workflow was not run. |
+
+## Inherited record from 640e7f8
+
 # Build evidence — CareerFlow prototype
 
 **Important:** This is an honest, assistant-produced prototype evidence log, not an official or complete Codex Evidence Pack. The owner’s individual work, review, test execution and actual Codex chats/models/reasoning settings must be documented from their own session. Do not claim the owner completed a stage or earned the reward from this file.

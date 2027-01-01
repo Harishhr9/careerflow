@@ -1,4 +1,2 @@
-Browser smoke test: attempted locally through Playwright.
-Result: BLOCKED before page loading. Chromium wrapper executable /usr/bin/chromium could not start: /usr/lib/chromium/chromium not found. Default Playwright Chromium executable also absent.
-No browser interactions, render screenshots, mobile or real localStorage verification claimed.
-Node tests include a limited in-memory DOM contract, not a substitute for actual browser UI testing.
+PASS: real browser entry point; demo dashboard, type filter, validation, create, localStorage reload, edit, duplicate rejection, follow-up filter, export/reset/import, mobile layout, no page errors and no HTTP requests.
+PASS: real browser entry point; demo dashboard, type filter, validation, create, localStorage reload, edit, duplicate rejection, follow-up filter, export/reset/import, mobile layout, no page errors and no HTTP requests.
