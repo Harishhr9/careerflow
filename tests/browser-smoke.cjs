@@ -1,0 +1,57 @@
+// Optional test-only dependency: local Playwright + Chromium. No network required.
+const {chromium}=require('playwright');
+const {pathToFileURL}=require('node:url');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+(async()=>{
+ const candidate=process.env.CHROMIUM_PATH || (fs.existsSync(chromium.executablePath())?chromium.executablePath():'/usr/bin/chromium');
+ const browser=await chromium.launch({executablePath:candidate,headless:true,args:['--disable-dev-shm-usage']});
+ const page=await browser.newPage({viewport:{width:1440,height:1000}});
+ const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+ const blocked=[]; page.on('request',r=>{if(/^https?:/.test(r.url()))blocked.push(r.url());});
+ try {
+  await page.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+  await page.getByRole('heading',{name:'Opportunity overview'}).waitFor();
+  assert.equal(await page.locator('#metricApplications').textContent(),'3');
+  assert.equal(await page.locator('#metricDue').textContent(),'3');
+  await page.screenshot({path:path.join(__dirname,'../demo-desktop.png'),fullPage:true});
+  await page.getByRole('button',{name:'Consulting',exact:true}).click();
+  assert.equal(await page.locator('#rows tr').count(),3);
+  await page.getByRole('button',{name:'Add opportunity'}).click();
+  await page.locator('[name=company]').fill('Demo Cedar');
+  await page.locator('[name=reference]').fill('DC-421');
+  await page.locator('[name=role]').fill('Executive advisor');
+  await page.locator('[name=status]').selectOption('Proposal sent');
+  await page.getByRole('button',{name:'Save opportunity'}).click();
+  assert.match(await page.locator('#formError').textContent(),/proposal evidence/);
+  await page.locator('[name=submissionEvidence]').fill('Fictional email confirmation');
+  await page.getByRole('button',{name:'Save opportunity'}).click();
+  assert.equal(await page.locator('#metricProposals').textContent(),'3');
+  await page.reload();
+  assert.equal(await page.locator('#metricProposals').textContent(),'3');
+  await page.getByRole('button',{name:'Edit Demo Cedar DC-421'}).click();
+  await page.locator('[name=status]').selectOption('Engagement confirmed');
+  await page.locator('[name=engagementEvidence]').fill('Fictional engagement confirmation');
+  await page.getByRole('button',{name:'Save opportunity'}).click();
+  assert.equal(await page.locator('#metricEngagements').textContent(),'2');
+  await page.getByRole('button',{name:'Add opportunity'}).click();
+  await page.locator('[name=company]').fill('demo cedar ');
+  await page.locator('[name=reference]').fill('dc-421');
+  await page.locator('[name=role]').fill('Duplicate');
+  await page.getByRole('button',{name:'Save opportunity'}).click();
+  assert.match(await page.locator('#formError').textContent(),/already exists/);
+  await page.getByRole('button',{name:'Cancel',exact:true}).click();
+  await page.getByRole('button',{name:'Review next actions'}).click();
+  assert.equal(await page.locator('#rows tr').count(),3);
+  await page.getByRole('button',{name:'Clear filters'}).click();
+  const download=page.waitForEvent('download');await page.getByRole('button',{name:'Export backup'}).click();
+  assert.match((await download).suggestedFilename(),/^careerflow-backup-.*\.json$/);
+  await page.setViewportSize({width:390,height:844});
+  await page.screenshot({path:path.join(__dirname,'../demo-mobile.png'),fullPage:true});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'mobile page should not overflow horizontally');
+  assert.deepEqual(errors,[]);
+  assert.deepEqual(blocked,[]);
+  console.log('PASS: real browser entry point; demo dashboard, type filter, validation, create, localStorage reload, edit, duplicate rejection, follow-up filter, export, mobile layout, no page errors and no HTTP requests.');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
