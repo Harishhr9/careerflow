@@ -37,3 +37,16 @@ test('entry point script runs against minimal DOM contract, rendering and filter
  elements.clearBtn.events.click();assert.equal(elements.rows.children.length,8);
  elements.dueBtn.events.click();assert.equal(elements.rows.children.length,3);
 });
+test('standalone release embeds scripts and styles without external resources',()=>{
+ const os=require('node:os'),{execFileSync}=require('node:child_process');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'careerflow-test-'));
+ try{
+  const out=path.join(dir,'CareerFlow.html');
+  execFileSync(process.execPath,[path.join(__dirname,'../scripts/build-release.cjs'),out]);
+  const standalone=fs.readFileSync(out,'utf8');
+  assert.ok(standalone.includes('<style>')&&standalone.includes('CareerFlow'));
+  assert.doesNotMatch(standalone,/<(?:script|link)\b[^>]+(?:src|href)=/i);
+  const scripts=[...standalone.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+  assert.equal(scripts.length,2);for(const script of scripts)assert.doesNotThrow(()=>new vm.Script(script));
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});

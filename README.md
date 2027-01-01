@@ -3,6 +3,8 @@
 
 An offline-first, privacy-conscious mini-app for tracking senior career opportunities and consulting leads. It brings scattered applications, referrals, proposals and follow-ups together without inflating the count of verified submissions.
 
+**Core differentiator:** a lead, referral or drafted CV never counts as a submitted job. An application only contributes to the employment KPI when submission evidence exists; consultant proposals and confirmed engagements have separate evidence fields and totals. Closed records preserve their historical evidence for truthful reporting.
+
 **Run:** Unzip the release and open `index.html` in a recent desktop browser. No installation, sign-in, backend or internet connection is required.
 
 - Filter by employment / consulting, status, next-action urgency or search text.
