@@ -28,12 +28,33 @@ function optionSet(select,values,all=false,prior=''){
 }
 function titleFor(kind){return kind==='employment'?'Employment opportunities':kind==='consulting'?'Consulting opportunities':'Opportunity overview';}
 function filters(){return {kind:$('kindFilter').value,status:$('statusFilter').value,due:$('dueFilter').value,search:$('search').value};}
+const metrics={
+ employmentVerified:['Verified applications','Application evidence'],
+ interviews:['Interview pipeline','Application evidence'],
+ consultingProposals:['Consulting proposals','Proposal evidence'],
+ consultingConfirmed:['Confirmed engagements','Confirmation evidence']
+};
+let selected=null;
+for(const key of Object.keys(metrics)){
+ $(key).addEventListener('click',()=>{
+  setView('all',key);
+  $('list-heading').focus();
+  $('register').scrollIntoView({block:'start'});
+ });
+}
+$('overviewBtn').addEventListener('click',()=>{
+ const previous=selected;
+ setView('all');
+ $(previous).focus();
+ $('summary-heading').scrollIntoView({block:'start'});
+});
 function setNav(){
  const f=filters(),view=f.kind==='all'&&f.due==='due'?'due':f.kind;
- document.querySelectorAll('.nav-link').forEach(btn=>{const active=btn.dataset.view===view;btn.classList.toggle('selected',active);if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');});
+ document.querySelectorAll('.nav-link').forEach(btn=>{const active=!selected&&btn.dataset.view===view;btn.classList.toggle('selected',active);if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');});
  $('pageTitle').textContent=view==='due'?'Follow-up workspace':titleFor(f.kind);
 }
-function setView(view){
+function setView(view,metric=null){
+ selected=metric;
  $('search').value='';
  $('kindFilter').value=['employment','consulting'].includes(view)?view:'all';
  $('dueFilter').value=view==='due'?'due':'all';
@@ -45,16 +66,27 @@ function dateLabel(date) {
   return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'));
 }
 function render(){
- const d=today(), stats=C.stats(records,d), current=C.filtered(records,filters(),d);
+ const d=today(), stats=C.stats(records,d), current=C.filtered(selected?C.contributors(records,selected):records,filters(),d);
+ for(const key of Object.keys(metrics))$(key).setAttribute('aria-pressed',String(selected===key));
+ $('filters').hidden=!!selected;
+ $('overviewBtn').hidden=!selected;
+ $('list-heading').textContent=selected?metrics[selected][0]:'Opportunity register';
+ $('emptyHint').textContent=selected?'No records currently contribute to this total.':'Try a different filter or add a record.';
  $('metricApplications').textContent=stats.employmentVerified; $('metricInterviews').textContent=stats.interviews;
  $('metricProposals').textContent=stats.consultingProposals; $('metricEngagements').textContent=stats.consultingConfirmed;
  $('metricDue').textContent=stats.due; $('navCount').textContent=stats.due;
  $('todayLabel').textContent=dateLabel(d);
- $('resultCount').textContent=current.length+' of '+stats.total+' opportunities';
+ $('resultCount').textContent=selected?current.length+' contributing '+(current.length===1?'record':'records'):current.length+' of '+stats.total+' opportunities';
  const tbody=$('rows');tbody.replaceChildren();$('empty').hidden=!!current.length;
  for(const r of current){
   const tr=make('tr'); const org=make('td');
   org.append(make('span','company',r.company),make('span','role',r.role),make('span','ref',r.reference+(r.location?' · '+r.location:'')));
+  if(selected){
+   const evidence=selected==='consultingConfirmed'?r.engagementEvidence:r.submissionEvidence;
+   const note=make('span','evidence');
+   note.append(make('b','',metrics[selected][1]),make('span','',evidence));
+   org.append(note);
+  }
   const kind=make('td');kind.append(make('span','kind '+r.kind,r.kind==='employment'?'Employment':'Consulting'));
   const status=make('td');status.append(make('span','badge '+statusClass(r.status),r.status));
   const next=make('td','next-action',r.nextAction||'—');
@@ -81,7 +113,7 @@ function openEditor(id){
  form.reset();
  $('formError').hidden=true; $('editorTitle').textContent=r?'Edit opportunity':'Add opportunity';
  $('deleteBtn').hidden=!r;
- form.elements.kind.value=r?.kind|| (filters().kind==='consulting'?'consulting':'employment');
+ form.elements.kind.value=r?.kind|| (selected?.startsWith('consulting')||filters().kind==='consulting'?'consulting':'employment');
  editKindState(r?.status||'Lead');
  if(r) for(const k of ['company','role','reference','location','nextAction','due','submissionEvidence','engagementEvidence','notes'])form.elements[k].value=r[k];
  dialog.showModal();
@@ -93,7 +125,7 @@ $('editKind').addEventListener('change',()=>editKindState());
 $('addBtn').addEventListener('click',()=>openEditor());
 $('rows').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)openEditor(b.dataset.id);});
 $('closeEditor').addEventListener('click',close);$('cancelEditor').addEventListener('click',close);
-dialog.addEventListener('close',()=>{if(lastFocus?.isConnected)lastFocus.focus();else $('addBtn').focus();editing=null;});
+dialog.addEventListener('close',()=>{if(lastFocus?.isConnected)lastFocus.focus();else $(selected?'list-heading':'addBtn').focus();editing=null;});
 form.addEventListener('submit',e=>{
  e.preventDefault();$('formError').hidden=true;
  try {

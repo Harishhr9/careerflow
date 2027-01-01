@@ -38,3 +38,20 @@ test('one hundred deterministic mixed-record randomized cases',()=>{
   assert.equal(C.filtered(valid,{due:'due'},today).length,expected.due);
  }
 });
+
+test('dashboard membership reconciles by ID after editing and restoring a backup',()=>{
+ const original=C.sampleRecords(today);
+ function check(records,expected){
+  for(const [key,ids] of Object.entries(expected)){
+   assert.deepEqual(C.contributors(records,key).map(r=>r.id).sort(),ids,key);
+   assert.equal(C.stats(records,today)[key],ids.length,key);
+  }
+ }
+ const expected={employmentVerified:['1','2','8'],interviews:['2'],consultingProposals:['5','6'],consultingConfirmed:['6']};
+ check(original,expected);
+ const changed=C.upsert(original,{...original[1],status:'Closed'});
+ check(changed,{...expected,interviews:[]});
+ const direct=C.upsert(changed,{...original[5],submissionEvidence:''});
+ check(direct,{...expected,interviews:[],consultingProposals:['5']});
+ check(C.decode(C.encode(original)),expected);
+});

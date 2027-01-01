@@ -1,29 +1,30 @@
-✔ fictional demo has separate dashboard metrics (5.4087ms)
-✔ lead and draft are not submissions (0.2962ms)
-✔ verified employment status requires evidence (0.6373ms)
-✔ interview and offer require evidence (0.2803ms)
-✔ consulting proposal cannot inflate employment count (0.2908ms)
-✔ confirmed engagement requires confirmation evidence (0.2351ms)
-✔ direct confirmed consulting invitation need not have prior proposal (0.2884ms)
-✔ deduplicate by normalized organization and reference, across types (0.3456ms)
-✔ edit by ID without counting twice (0.2985ms)
-✔ duplicate IDs in import rejected (0.3717ms)
-✔ due classifications and date validation boundaries (0.2126ms)
-✔ follow-up date needs actionable next step (0.1686ms)
-✔ closed employment retains historic application evidence (0.1378ms)
-✔ search/status/type/due filters combine; due order first (10.9248ms)
-✔ backup roundtrip, unsupported schema, malformed JSON, duplicate entries (0.9425ms)
-✔ status kind mismatch and evidence mismatch rejected (0.1951ms)
-✔ HTML-like text stays literal in model (0.1103ms)
-✔ one hundred deterministic mixed-record randomized cases (30.0329ms)
-✔ entry point wiring: scripts, style and all referenced element IDs are available (3.7673ms)
-✔ entry point script runs against minimal DOM contract, rendering and filtering fictional records (29.0086ms)
-✔ standalone release embeds scripts and styles without external resources (79.5048ms)
-ℹ tests 21
+✔ fictional demo has separate dashboard metrics (4.5366ms)
+✔ lead and draft are not submissions (0.2129ms)
+✔ verified employment status requires evidence (0.4875ms)
+✔ interview and offer require evidence (0.2697ms)
+✔ consulting proposal cannot inflate employment count (0.2767ms)
+✔ confirmed engagement requires confirmation evidence (0.2235ms)
+✔ direct confirmed consulting invitation need not have prior proposal (0.279ms)
+✔ deduplicate by normalized organization and reference, across types (0.3488ms)
+✔ edit by ID without counting twice (0.3452ms)
+✔ duplicate IDs in import rejected (0.3884ms)
+✔ due classifications and date validation boundaries (0.1409ms)
+✔ follow-up date needs actionable next step (0.1957ms)
+✔ closed employment retains historic application evidence (0.1523ms)
+✔ search/status/type/due filters combine; due order first (10.1795ms)
+✔ backup roundtrip, unsupported schema, malformed JSON, duplicate entries (0.9081ms)
+✔ status kind mismatch and evidence mismatch rejected (0.1707ms)
+✔ HTML-like text stays literal in model (0.1087ms)
+✔ one hundred deterministic mixed-record randomized cases (25.2427ms)
+✔ dashboard membership reconciles by ID after editing and restoring a backup (1.5902ms)
+✔ entry point wiring: scripts, style and all referenced element IDs are available (4.2074ms)
+✔ entry point script runs against minimal DOM contract, rendering and filtering fictional records (26.4776ms)
+✔ standalone release embeds scripts and styles without external resources (82.6402ms)
+ℹ tests 22
 ℹ suites 0
-ℹ pass 21
+ℹ pass 22
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 226.0393
+ℹ duration_ms 227.743

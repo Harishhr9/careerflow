@@ -89,13 +89,22 @@
     if (['Closed','Delivered'].includes(r.status) || !r.due || !r.nextAction) return 'none';
     return r.due<today?'overdue':r.due===today?'today':'upcoming';
   }
+  const metricRules = {
+    employmentVerified: r=>r.kind==='employment'&&r.submissionEvidence,
+    interviews: r=>r.kind==='employment'&&['Interview','Offer'].includes(r.status),
+    consultingProposals: r=>r.kind==='consulting'&&r.submissionEvidence,
+    consultingConfirmed: r=>r.kind==='consulting'&&r.engagementEvidence
+  };
+  function contributors(records,metric) {
+    return records.filter(metricRules[metric]);
+  }
   function stats(records,today=dayString()) {
     return {
       total:records.length,
-      employmentVerified:records.filter(r=>r.kind==='employment'&&r.submissionEvidence).length,
-      interviews:records.filter(r=>r.kind==='employment'&&['Interview','Offer'].includes(r.status)).length,
-      consultingProposals:records.filter(r=>r.kind==='consulting'&&r.submissionEvidence).length,
-      consultingConfirmed:records.filter(r=>r.kind==='consulting'&&r.engagementEvidence).length,
+      employmentVerified:contributors(records,"employmentVerified").length,
+      interviews:contributors(records,"interviews").length,
+      consultingProposals:contributors(records,"consultingProposals").length,
+      consultingConfirmed:contributors(records,"consultingConfirmed").length,
       due:records.filter(r=>['overdue','today'].includes(dueState(r,today))).length
     };
   }
@@ -135,5 +144,5 @@
     ];
     return validateRecords(rows.map(v=>({id:v[0],kind:v[1],company:v[2],role:v[3],reference:v[4],status:v[5],location:v[6],nextAction:v[7],due:v[8]===null?'':offsetDate(today,v[8]),submissionEvidence:v[9],engagementEvidence:v[10],notes:v[11],updatedAt:today})));
   }
-  return Object.freeze({VERSION,STATUSES,MAX_RECORDS,keyFor,dayString,validDate,offsetDate,validateRecord,validateRecords,upsert,remove,dueState,stats,filtered,encode,decode,sampleRecords});
+  return Object.freeze({VERSION,STATUSES,MAX_RECORDS,keyFor,dayString,validDate,offsetDate,validateRecord,validateRecords,upsert,remove,dueState,contributors,stats,filtered,encode,decode,sampleRecords});
 });

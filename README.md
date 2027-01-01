@@ -53,3 +53,9 @@ node tests/browser-smoke.cjs --release
 ```
 
 Each run uses an isolated browser context with fictional records. It writes ignored desktop and mobile screenshots locally. The release check opens the generated HTML directly from disk.
+
+### Check a dashboard total
+
+Select any of the four pipeline cards to see its full list of contributors. This clears previous search and filters. Each row shows the opportunity reference and the relevant evidence note. Use **Return to overview** to restore the full register and move keyboard focus back to the card.
+
+An interview or offer also counts as a verified application. Closing it removes it from the interview pipeline while preserving the application receipt. Consulting proposals and confirmations show separate evidence. A confirmed engagement can exist without a proposal. Totals can overlap, so adding them together does not give the number of unique opportunities.

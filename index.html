@@ -26,16 +26,16 @@
     <header class="topbar"><div><p class="eyebrow">CAREER INTELLIGENCE / WORKSPACE</p><h1 id="pageTitle">Opportunity overview</h1><p class="subtitle">Track the next move. Make every follow-up count.</p></div><button id="addBtn" class="primary"><span aria-hidden="true">＋</span> Add opportunity</button></header>
     <section class="section" aria-labelledby="summary-heading"><div class="section-heading"><h2 id="summary-heading">Pipeline at a glance</h2><span id="todayLabel" class="muted"></span></div>
       <div class="metrics">
-        <article class="metric"><p>Verified applications</p><strong id="metricApplications">0</strong><span>Employment • evidence recorded</span></article>
-        <article class="metric"><p>Interview pipeline</p><strong id="metricInterviews">0</strong><span>Interviews & offers</span></article>
-        <article class="metric"><p>Consulting proposals</p><strong id="metricProposals">0</strong><span>Proposals with evidence</span></article>
-        <article class="metric accent"><p>Confirmed engagements</p><strong id="metricEngagements">0</strong><span>Consulting • confirmation recorded</span></article>
+        <button type="button" class="metric" id="employmentVerified" aria-controls="register" aria-pressed="false"><b>Verified applications</b><strong id="metricApplications">0</strong><span>Employment • evidence recorded</span></button>
+        <button type="button" class="metric" id="interviews" aria-controls="register" aria-pressed="false"><b>Interview pipeline</b><strong id="metricInterviews">0</strong><span>Interviews & offers</span></button>
+        <button type="button" class="metric" id="consultingProposals" aria-controls="register" aria-pressed="false"><b>Consulting proposals</b><strong id="metricProposals">0</strong><span>Proposals with evidence</span></button>
+        <button type="button" class="metric accent" id="consultingConfirmed" aria-controls="register" aria-pressed="false"><b>Confirmed engagements</b><strong id="metricEngagements">0</strong><span>Consulting • confirmation recorded</span></button>
       </div>
     </section>
     <section class="focus-panel" aria-labelledby="focus-heading"><div class="focus-info"><p class="eyebrow">ACTION CENTER</p><h2 id="focus-heading"><span id="metricDue">0</span> follow-ups due</h2><p>Prioritize overdue and today’s next steps, across both pipelines.</p></div><button id="dueBtn" class="secondary">Review next actions →</button></section>
-    <section class="table-panel" aria-labelledby="list-heading">
-      <div class="table-title"><div><h2 id="list-heading">Opportunity register</h2><p id="resultCount" class="muted" aria-live="polite"></p></div></div>
-      <div class="filters" aria-label="Opportunity filters">
+    <section class="table-panel" id="register" aria-labelledby="list-heading">
+      <div class="table-title"><div><h2 id="list-heading" tabindex="-1">Opportunity register</h2><p id="resultCount" class="muted" aria-live="polite"></p></div><button hidden id="overviewBtn" class="secondary">← Return to overview</button></div>
+      <div id="filters" class="filters" aria-label="Opportunity filters">
         <label class="search-label">Search <input id="search" type="search" placeholder="Organization, role, ref…"></label>
         <label>Type <select id="kindFilter"><option value="all">All types</option><option value="employment">Employment</option><option value="consulting">Consulting</option></select></label>
         <label>Status <select id="statusFilter"><option value="all">All statuses</option></select></label>
@@ -44,7 +44,7 @@
       </div>
       <div class="table-scroll" tabindex="0" aria-label="Scrollable opportunity register">
         <table><thead><tr><th scope="col">Organization / opportunity</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Next action</th><th scope="col">Follow-up</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="rows"></tbody></table>
-        <div class="empty" id="empty" hidden><strong>No matching opportunities</strong><p>Try a different filter or add a record.</p></div>
+        <div class="empty" id="empty" hidden><strong>No matching opportunities</strong><p id="emptyHint">Try a different filter or add a record.</p></div>
       </div>
       <div class="table-note"><span>Verified counts are evidence-based, not a count of leads or referrals.</span><span>Closed & delivered records do not generate follow-up alerts.</span></div>
     </section>

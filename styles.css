@@ -9,3 +9,33 @@ dialog{width:min(680px,95vw);max-height:92vh;padding:0;border:1px solid var(--bo
 @media(max-width:760px){.shell{display:block}.sidebar{position:static;height:auto;display:block;padding:15px 16px}.brand{padding:0 0 12px}.nav{display:flex;overflow:auto;gap:5px}.nav-link{white-space:nowrap;padding:9px}.nav-link>span:first-child{font-size:17px;min-width:0}.sidebar-bottom{display:flex;align-items:center;flex-wrap:wrap;margin-top:12px;gap:8px;padding:9px 0 0}.sidebar-bottom>p{display:none}.sidebar-bottom .privacy-pill{flex-basis:100%}.subtle-button{font-size:11px;width:auto;padding:7px}.sidebar-bottom .storage-state{display:block;margin:0;font-size:10px}.topbar{align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:22px}.topbar .primary{font-size:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{min-height:108px}.focus-panel{padding:15px;align-items:flex-start;flex-wrap:wrap}.focus-info h2{font-size:20px}.focus-panel button{font-size:12px;min-height:38px}.filters{padding:12px 14px}.table-title{padding:18px 14px 4px}.table-note{padding:11px 14px}main{padding:20px 15px 26px}.section-heading .muted{font-size:10px}.form-grid{grid-template-columns:1fr;padding:12px 18px}.span-two{grid-column:auto}.dialog-head{padding:18px}.dialog-actions{padding:12px 18px}.dialog-actions button{font-size:12px;padding:9px}.form-error{margin:0 18px 8px}}
 /* Keep the visually hidden Actions heading inside the scrolling table. */
 .table-scroll{position:relative}
+
+.metric{position:relative;text-align:left;color:inherit;overflow-wrap:anywhere}
+.metric>b{font-size:13px;font-weight:650}
+.metric::after{content:"→";position:absolute;right:14px;bottom:38%;color:var(--teal-dark);font-size:19px}
+.metric:hover,.metric[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.table-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:12px}
+.evidence{display:block;max-width:310px;margin-top:9px;padding:8px 10px;border-left:3px solid var(--teal);background:var(--pale);border-radius:4px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:12px}
+.evidence b{display:block;color:var(--teal-dark);margin-bottom:3px}
+#register,#summary-heading{scroll-margin-top:12px}
+.toast{pointer-events:none}
+@media(max-width:760px){
+ .metric{padding:12px;justify-content:flex-start}
+ .metric>b{font-size:12px}
+ .metric::after{bottom:12px;right:9px;font-size:16px}
+ .metric>span{padding-right:16px}
+ .table-scroll table,.table-scroll tbody{display:block;min-width:0}
+ .table-scroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #rows tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:16px 14px;border-top:1px solid var(--border)}
+ #rows td{padding:0;border:0;overflow-wrap:anywhere;max-width:none}
+ #rows td:first-child,#rows .next-action{grid-column:1/-1}
+ #rows .next-action:before{content:"Next action · ";font-weight:650}
+ #rows td:last-child{text-align:right}
+ .evidence,.role{max-width:none}
+ .edit{min-width:82px;min-height:44px}
+ .badge{white-space:normal;max-width:38vw}
+ .dialog-actions{gap:4px;flex-wrap:wrap}
+ .dialog-actions button{min-height:44px}
+ .toast{bottom:6px;padding:8px 12px}
+}
+.skip:not(:focus){clip-path:inset(50%)}

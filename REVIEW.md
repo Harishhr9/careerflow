@@ -17,3 +17,9 @@
 ## Known tradeoffs
 
 This is a client-only prototype, deliberately avoiding account, backend, synchronization and external integrations. Browser-local data and exported backups are not encrypted. Evidence fields are user assertions, not independently verified application or contract receipts. No job or project is accepted by the app. If localStorage fails it continues in memory, warns the user and enables export. The date model uses local calendar days and ignores closed or delivered records for active follow-ups. The UI has a responsive design and semantic labels, but actual assistive-technology testing remains outstanding.
+
+## Dashboard review
+
+- [x] Compared exact demo references for each total against expected lists. Checked historic application evidence and separate proposal and confirmation notes.
+- [x] Verified a mobile edit to zero, live backup replacement, keyboard return and focus restoration. Checked the register at 390 and 320 CSS pixels.
+- [x] Evidence renders as text. Only the chosen metric's evidence appears in the register. Review visible notes before screen sharing.
