@@ -1,0 +1,40 @@
+# Build evidence — CareerFlow prototype
+
+**Important:** This is an honest, assistant-produced prototype evidence log, not an official or complete Codex Evidence Pack. The owner’s individual work, review, test execution and actual Codex chats/models/reasoning settings must be documented from their own session. Do not claim the owner completed a stage or earned the reward from this file.
+
+## Project objective
+
+Executive applicants and independent consultants may track leads, drafts, actual submissions, interviews, proposals and engagements across many channels and confuse these counts. CareerFlow uses explicit status and evidence fields, a single deduplicated register and a next-action view. Success criteria: offline runnable application, no personal sample data, accurate separated counts, duplicate prevention, validated backups, reproducible tests and a versioned source history.
+
+## Eight lifecycle stages
+
+| Stage | Actual prototype work | Evidence / outstanding |
+|---|---|---|
+| Understand | Defined the distinction between opportunities, verified applications, consulting proposals and engagements; prioritized privacy and follow-ups. | README.md; initial local commit. Owner to describe their own problem and intent. |
+| Plan | Chose static HTML/CSS/JavaScript, localStorage, pure shared validation logic, and dependency-free Node tests. | AGENTS.md and README.md; owner to review and confirm requirements. |
+| Build | Implemented responsive interface, type/status/date/search filtering, CRUD, evidence rules, duplicate checks, JSON backup/restore and reset. | index.html, styles.css, app.js, core.js, git history. |
+| Test | Ran 20 Node tests successfully; randomized test executes 100 deterministic cases; wired entrypoint in a minimal DOM contract. JavaScript syntax checked. | test-results.txt; tests/; browser smoke test attempted but failed before any page loaded because the Chromium executable is missing. |
+| Review | Reviewed privacy risks, evidence semantics, non-destructive validation, no raw HTML insertion; documented limitations. | REVIEW.md; not an independent reviewer certification. |
+| Document | Wrote runnable instructions, testing instructions, privacy notes and contributor guidance. | README.md, AGENTS.md, EVIDENCE.md, REVIEW.md. |
+| Ship | Generated standalone HTML and local versioned source archive/repository bundle. | Runnable artifacts; no public URL or GitHub repo created. Owner must test and publish after approval. |
+| Automate | Added a GitHub Actions workflow for Node tests and reproducible standalone HTML build script. | .github/workflows/test.yml, scripts/build-release.cjs. Workflow is authored, not executed in GitHub CI. |
+
+## Test environment and results
+
+Cloud execution environment: Node.js v24.24.0, Git 2.56.1, Python 3.12.16. No installation was performed. Tests use Node’s built-in test runner. The optional browser test discovered Playwright, but `/usr/bin/chromium` is a wrapper for an absent binary, and the default Playwright browser is absent. No browser smoke checks or screenshots are claimed. In-memory DOM contract test is not a real browser substitute.
+
+Run:
+```sh
+node --test tests/*.test.cjs
+node --check core.js
+node --check app.js
+node scripts/build-release.cjs
+```
+
+## Session provenance and missing contest-specific fields
+
+- Implementation assistance: one assistant task in a cloud workspace instructed by the coordinating Dot on 1 January 2027, using fictional data only.
+- Exact model identity, model reasoning effort, per-response token counts, and complete user-owned Codex conversation transcript were **not available** to this assistant. Do not infer or manufacture them.
+- Local commits record genuine incremental file changes; see `git log --oneline --reverse` after cloning the supplied local bundle.
+- Owner must independently review/test using their own Codex session, verify official challenge eligibility for assisted work, record their real prompts/outputs/timestamps/model and effort shown in their session, and add actual screenshots/test evidence.
+- Public GitHub repository, public release URL and final challenge submission are **not completed**. Owner should review the entire source/commit history/evidence for privacy, and publish only if the official rules permit and they approve.

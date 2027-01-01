@@ -24,3 +24,18 @@ node tests/browser-smoke.cjs
 
 ### Privacy and limitations
 No analytics, network calls or third-party resources. The app does not send messages, submit applications or provide financial/legal advice. Local browser data is **not encrypted** and may be accessible to other users of the same browser profile. Backups can contain whatever you entered; review before sharing. Browser file-origin persistence varies; use export/import as a backup. No account sync. Browser smoke tests on this system do not establish universal device support. See EVIDENCE.md for documented work and outstanding competition submission evidence.
+
+### Standalone build and repository history
+```sh
+node scripts/build-release.cjs
+```
+This creates `dist/CareerFlow.html`, an offline single-file release. The supplied local Git bundle can be cloned without a network connection:
+
+```sh
+git clone CareerFlow-history.bundle CareerFlow-repo
+cd CareerFlow-repo
+git log --oneline --reverse
+node --test tests/*.test.cjs
+```
+
+Public GitHub setup and challenge submission are not performed by this prototype. Review the source and commit history first. Only if you decide to publish, create a new public repository using your own signed-in GitHub account, add its verified URL as a remote, and push the branch. Validate the runnable release in your own browser and create an actual public release URL. Document your own Codex steps accurately; do not pass this assistant's work off as your individually completed challenge evidence.

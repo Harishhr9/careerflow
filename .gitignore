@@ -1,0 +1,5 @@
+dist/
+demo-desktop.png
+demo-mobile.png
+node_modules/
+*.local.json
