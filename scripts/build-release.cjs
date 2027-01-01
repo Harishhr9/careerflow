@@ -1,7 +1,7 @@
 // Generates a single offline HTML from the same source files. No external deps.
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const read=name=>fs.readFileSync(path.join(root,name),'utf8');
+const read=name=>fs.readFileSync(path.join(root,name),'utf8').replace(/\r\n/g,'\n');
 const output=process.argv[2]||path.join(root,'dist','CareerFlow.html');
 let html=read('index.html');
 html=html.replace('<link rel="stylesheet" href="styles.css">','<style>\n'+read('styles.css')+'\n</style>');
